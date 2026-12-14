@@ -85,3 +85,11 @@ h2{font-size:20px;margin:26px 0 8px}
 .tonight small,.nlist small{color:var(--sub)}
 .nlist p{margin:2px 0}
 .nlist .hk{color:var(--acc)}
+.tag.hard{background:var(--acc);color:#fff}
+.ch.tg[aria-pressed=true]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,var(--card))}
+.ch.miss{border-color:var(--ok);border-style:dashed}
+.set select{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-inline-start:6px;max-width:100%}
+.ch.tg:disabled{opacity:1}
+.ch.tg.ok{border-color:var(--ok);border-style:solid;background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.ch.tg.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 12%,var(--card))}
+.ch.tg:disabled:not(.ok):not(.ng):not(.miss){opacity:.45}

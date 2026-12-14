@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>理由でおぼえる知識ドリル</title>
-<meta name="claude:search" content="中学受験の社会・理科・国語知識を、4択・思い出し・並べ替えで練習する暗記アプリ。答えのあとに理由とおぼえ方が出て、まちがえた問題は同じ回と翌日・3日後・7日後・14日後に出直す。分野別の進み具合、本番までの日数、まちがいノートがある。間隔反復のフラッシュカード学習。">
+<meta name="claude:search" content="中学受験の社会・理科・国語知識を、4択・思い出し・並べ替え・すべて選べで、基本から本番レベルまで練習する暗記アプリ。答えのあとに理由とおぼえ方が出て、まちがえた問題は同じ回と翌日・3日後・7日後・14日後に出直す。分野別の進み具合、本番までの日数、まちがいノートがある。間隔反復のフラッシュカード学習。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -22,6 +22,7 @@
 <section id="home">
   <div class="cta">
     <button class="go big" id="learn">今日の10問</button>
+    <button class="ghost" id="hardb">本番レベル演習</button>
     <button class="ghost" id="speed">スピードチェック</button>
     <span class="note" id="speedn"></span>
   </div>
@@ -41,6 +42,7 @@
       <li><b>答えのあとの「なぜ」と「おぼえ方」を必ず読む</b>。理由とセットにすると、暗記ではなく理解として残ります。</li>
       <li>正解するたびに、次に出る日が<b>翌日→3日後→7日後→14日後</b>とのびます。5段目まで来たら卒業です。</li>
       <li>終わりに出る<b>「今夜の3つ」を寝る前に声に出して読む</b>。眠っている間に記憶が整理されます。</li>
+      <li><b>本番レベル</b>は、細かい知識・組み合わせ・「すべて選べ」・似たものの区別の問題です。分野ごとに基本の半分を2回正解すると「今日の10問」に混ざります。「本番レベル演習」ならいつでも解けます。</li>
       <li>卒業が近い問題がたまったら<b>スピードチェック</b>（1問10秒）。試験の短い時間で「見た瞬間に分かる」状態にします。</li>
     </ol>
   </details>
@@ -50,6 +52,7 @@
     <div class="set">
       <label>本番の日 <input type="date" id="exam"></label>
       <label>1日の目標（問） <input type="number" id="goal" min="5" max="200" step="5"></label>
+      <label>本番レベルを「今日の10問」に <select id="hardset"><option value="auto">基本の半分を2回正解したら混ぜる</option><option value="on">最初から混ぜる</option></select></label>
       <button class="ghost sm" id="reset">記録をすべて消す</button>
       <div id="resetc" class="confirm" hidden>本当に消しますか？元にもどせません。<button class="ng2 sm" id="resetyes">消す</button><button class="ghost sm" id="resetno">やめる</button></div>
     </div>
@@ -85,6 +88,7 @@
 </section>
 </main>
 <script src="data.js"></script>
+<script src="data-hard.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
