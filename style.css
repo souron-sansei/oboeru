@@ -1,0 +1,87 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111826);--ink:light-dark(#16202e,#eef2f8);--sub:light-dark(#5a6576,#a6b1c2);--pri:light-dark(#1f5fd6,#7fb0ff);--band:light-dark(#1f5fd6,#163f94);--acc:#ff6a3d;--line:light-dark(#e2e7ef,#2a3446);--card:light-dark(#f3f6fb,#1a2333);--ok:light-dark(#127a46,#5fd39a);--ng:light-dark(#c62f2f,#ff8080)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--band);color:#fff;padding:22px 16px 0}
+header .in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding-bottom:18px}
+h1{margin:0;font-size:clamp(28px,5.5vw,44px);line-height:1.1;font-weight:900}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px}
+.stats div{display:flex;flex-direction:column}
+.stats small{font-size:13px;opacity:.85}
+.stats b{font-size:22px;line-height:1.2}
+.goal{max-width:880px;margin:0 auto;height:8px;background:rgba(255,255,255,.25);border-radius:4px 4px 0 0;overflow:hidden}
+.goal i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+
+main{max-width:880px;margin:0 auto;padding:22px 16px 64px}
+h2{font-size:20px;margin:26px 0 8px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.row.center{justify-content:center}
+.note{color:var(--sub);font-size:14px;margin:6px 0}
+.go{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 28px;font-weight:900;font-size:18px;min-height:48px}
+.go.big{font-size:22px;padding:16px 40px}
+.ghost{background:none;border:2px solid var(--line);border-radius:999px;padding:9px 18px;min-height:44px}
+.ghost:disabled{opacity:.45;cursor:default}
+.sm{font-size:14px;padding:6px 14px;min-height:40px}
+.ng2{background:var(--ng);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:700;min-height:48px}
+
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.mod{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--card);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:44px}
+.mod[aria-pressed=false]{opacity:.55}
+.mod[aria-pressed=true]{border-color:var(--pri)}
+.mod b{font-size:17px}
+.mod small{color:var(--sub);font-size:13px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--ok)}.bar .y{background:#f2b705}
+
+.how{margin-top:22px;border-top:1px solid var(--line);padding-top:10px}
+.how summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.how li{margin:6px 0}
+.set{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.set input{font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-inline-start:6px}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--sub);font-size:14px;margin-bottom:8px}
+.tbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.tbar i{display:block;height:100%;background:var(--acc)}
+.tag{display:inline-block;background:var(--pri);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px}
+.q{font-size:clamp(20px,3.6vw,26px);font-weight:700;line-height:1.5;margin:8px 0 18px}
+.chs,.seqbtns{display:grid;gap:10px}
+.ch{display:flex;gap:12px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px;min-height:52px;font-size:18px}
+.ch .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--line);font-size:14px;display:grid;place-items:center}
+.ch.idk{justify-content:center;color:var(--sub);font-size:16px;border-style:dashed}
+.ch:disabled{opacity:.35}
+.ch.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.ch.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 12%,var(--card))}
+.hint{color:var(--sub);margin:0 0 12px}
+.ans{font-size:clamp(24px,4vw,32px);font-weight:900;color:var(--pri);margin:4px 0 14px}
+.self{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+.seqpick{padding-inline-start:1.6em;margin:0 0 12px}
+.seqpick li{padding:4px 0;font-weight:700}
+.seqpick li.ok{color:var(--ok)}.seqpick li.ng{color:var(--ng)}
+#seqreset{margin-top:12px}
+.fb{margin-top:16px;padding:14px 16px;border-inline-start:6px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0}
+.fb b{display:block;font-size:18px;margin-bottom:4px}
+.fb .okt{color:var(--ok)}.fb .ngt{color:var(--ng)}
+.fb p{margin:6px 0}
+.lb{display:inline-block;font-size:12px;font-weight:700;background:var(--line);border-radius:4px;padding:0 6px;margin-inline-end:8px}
+.lb.hk{background:var(--acc);color:#fff}
+.fb small{color:var(--sub)}
+#next{margin-top:16px}
+
+#done{text-align:center}
+.score{font-size:64px;font-weight:900;color:var(--pri);line-height:1.1;margin-top:16px}
+.tonight{text-align:start;background:var(--card);border-radius:16px;padding:6px 18px 12px;margin:18px auto;max-width:640px}
+.tonight ul,.nlist{list-style:none;padding:0;margin:0}
+.tonight li,.nlist li{border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:2px}
+.tonight li:last-child{border:0}
+.tonight span,.nlist span{color:var(--pri);font-weight:900;font-size:18px}
+.tonight small,.nlist small{color:var(--sub)}
+.nlist p{margin:2px 0}
+.nlist .hk{color:var(--acc)}

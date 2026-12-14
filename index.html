@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>理由でおぼえる知識ドリル</title>
+<meta name="claude:search" content="中学受験の社会・理科・国語知識を、4択・思い出し・並べ替えで練習する暗記アプリ。答えのあとに理由とおぼえ方が出て、まちがえた問題は同じ回と翌日・3日後・7日後・14日後に出直す。分野別の進み具合、本番までの日数、まちがいノートがある。間隔反復のフラッシュカード学習。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="in">
+    <h1>理由でおぼえる<br>知識ドリル</h1>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="goal"><i id="goalbar"></i></div>
+</header>
+
+<main>
+<section id="home">
+  <div class="cta">
+    <button class="go big" id="learn">今日の10問</button>
+    <button class="ghost" id="speed">スピードチェック</button>
+    <span class="note" id="speedn"></span>
+  </div>
+  <p class="note">復習の日が来た問題が先に出て、残りは新しい問題（出題の多いものから順）です。まちがえた問題は、その回のうちにもう一度出ます。</p>
+  <h2>分野</h2>
+  <div class="row"><button class="ghost sm" id="all">全部えらぶ</button><button class="ghost sm" id="none">全部はずす</button><span class="note" id="pick"></span></div>
+  <div class="mods" id="mods"></div>
+  <p class="note">緑＝卒業　黄＝練習中</p>
+  <div class="row"><button class="ghost" id="notesb">まちがいノート</button></div>
+
+  <details class="how">
+    <summary>このアプリの使い方とおぼえるしくみ</summary>
+    <ol>
+      <li><b>1回10問、1日2〜3回</b>。朝・夕方・寝る前に分けると、まとめて30問より残ります。</li>
+      <li><b>はじめは4択</b>。わからないときは当てずっぽうにせず「わからない」をおす。当たってもおぼえたことにならないからです。</li>
+      <li><b>2回正解すると、選択肢なしで思い出す形式</b>に変わります。答えを頭の中で言ってから「答えを見る」。思い出す練習がいちばん記憶に残ります。</li>
+      <li><b>答えのあとの「なぜ」と「おぼえ方」を必ず読む</b>。理由とセットにすると、暗記ではなく理解として残ります。</li>
+      <li>正解するたびに、次に出る日が<b>翌日→3日後→7日後→14日後</b>とのびます。5段目まで来たら卒業です。</li>
+      <li>終わりに出る<b>「今夜の3つ」を寝る前に声に出して読む</b>。眠っている間に記憶が整理されます。</li>
+      <li>卒業が近い問題がたまったら<b>スピードチェック</b>（1問10秒）。試験の短い時間で「見た瞬間に分かる」状態にします。</li>
+    </ol>
+  </details>
+
+  <details class="how">
+    <summary>設定</summary>
+    <div class="set">
+      <label>本番の日 <input type="date" id="exam"></label>
+      <label>1日の目標（問） <input type="number" id="goal" min="5" max="200" step="5"></label>
+      <button class="ghost sm" id="reset">記録をすべて消す</button>
+      <div id="resetc" class="confirm" hidden>本当に消しますか？元にもどせません。<button class="ng2 sm" id="resetyes">消す</button><button class="ghost sm" id="resetno">やめる</button></div>
+    </div>
+    <p class="note">記録はこの端末のブラウザに保存されます。別の端末とは共有されません。</p>
+  </details>
+</section>
+
+<section id="quiz" hidden>
+  <div class="qtop"><span id="qn"></span><button class="ghost sm" id="quit">やめる</button></div>
+  <div class="tbar" id="tbar" hidden><i id="tfill"></i></div>
+  <span class="tag" id="qtag"></span>
+  <div class="q" id="qq"></div>
+  <div id="area"></div>
+  <div class="fb" id="fb" hidden></div>
+  <button class="go" id="next" hidden>次へ</button>
+</section>
+
+<section id="done" hidden>
+  <div class="score" id="score"></div>
+  <p id="msg"></p>
+  <div id="tonight" class="tonight" hidden>
+    <h2>今夜の3つ（寝る前に声に出して読もう）</h2>
+    <ul id="tonightl"></ul>
+  </div>
+  <div class="row center"><button class="go" id="again">もう10問</button><button class="ghost" id="back">ホームへ</button></div>
+</section>
+
+<section id="notes" hidden>
+  <h2>まちがいノート</h2>
+  <p class="note">まちがえた回数が多い順。卒業すると消えます。</p>
+  <div class="row"><button class="ghost sm" id="copy">一覧をコピー</button><span class="note" id="copied"></span><button class="ghost sm" id="nback">ホームへ</button></div>
+  <ul class="nlist" id="nlist"></ul>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
